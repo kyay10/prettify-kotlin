@@ -1,4 +1,3 @@
-import arrow.optics.plugin.arrowOptics
 import org.jetbrains.changelog.markdownToHTML
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 
@@ -14,7 +13,7 @@ dependencies {
 
   // IntelliJ Platform Gradle Plugin Dependencies Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
   intellijPlatform {
-    intellijIdea("2025.2.6.2")
+    intellijIdea("2026.1")
     bundledPlugins(listOf("org.jetbrains.kotlin"))
     testFramework(TestFrameworkType.Platform)
   }
@@ -23,7 +22,6 @@ dependencies {
 kotlin {
   compilerOptions { freeCompilerArgs.add("-Xcontext-parameters") }
   dependencies { implementation(libs.arrow.core) }
-  arrowOptics()
 }
 
 // Configure IntelliJ Platform Gradle Plugin - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-extension.html

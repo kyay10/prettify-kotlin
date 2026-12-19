@@ -3,8 +3,8 @@
 junit = "4.13.2"
 
 # plugins
-arrow = "2.2.2.1"
-kotlin = "2.3.21"
+arrow = "2.4.0"
+kotlin = "2.5.0"
 changelog = "2.5.0"
 
 [libraries]

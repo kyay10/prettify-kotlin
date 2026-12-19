@@ -55,7 +55,6 @@ class PrettyFoldingBuilder : FoldingBuilderEx() {
     }
   }
 
-  @Suppress("SimpleRedundantLet") //KTIJ-36603
   override fun buildFoldRegions(root: PsiElement, document: Document, quick: Boolean) = with(document) {
     val project = root.project
     val settings = project.settings
@@ -124,7 +123,7 @@ class PrettyFoldingBuilder : FoldingBuilderEx() {
               val call = expression.resolveToCall()?.successfulFunctionCallOrNull().bind()
               val reference = call.symbol
               reference.psi?.addListenerIfNecessary()
-              call.argumentMapping.forEach { (arg, param) ->
+              call.valueArgumentMapping.forEach { (arg, param) ->
                 val annotation = param.symbol.annotations[AUTOLAMBDA].singleOrNull() ?: return@forEach
                 val prefix = annotation.findConstantArgument(AUTOLAMBDA_PREFIX) { "" }
                 val arrow = annotation.findConstantArgument(AUTOLAMBDA_ARROW) { "->" }
