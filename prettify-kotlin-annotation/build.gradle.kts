@@ -1,95 +1,49 @@
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+
 plugins {
-    kotlin("multiplatform") version "1.9.20"
-    id("org.jetbrains.dokka") version "1.9.10"
-    `maven-publish`
-    signing
-}
-
-group = "io.github.kyay10"
-version = "1.1"
-
-repositories {
-    mavenCentral()
-}
-val dokkaHtml by tasks.getting(org.jetbrains.dokka.gradle.DokkaTask::class)
-
-val javadocJar: TaskProvider<Jar> by tasks.registering(Jar::class) {
-    dependsOn(dokkaHtml)
-    archiveClassifier.set("javadoc")
-    from(dokkaHtml.outputDirectory)
+    kotlin("multiplatform") version "2.2.0"
+    id("org.jetbrains.dokka") version "2.3.1"
+    id("root.publication")
+    id("module.publication")
 }
 
 kotlin {
     jvm()
-    js(IR)
-    val hostOs = System.getProperty("os.name")
-    val isMingwX64 = hostOs.startsWith("Windows")
-    when {
-        hostOs == "Mac OS X" -> macosX64()
-        hostOs == "Linux" -> linuxX64()
-        isMingwX64 -> mingwX64()
-        else -> throw GradleException("Host OS is not supported in Kotlin/Native.")
-    }
-}
-
-publishing {
-    publications {
-        publications.withType<MavenPublication> {
-            artifact(javadocJar)
-        }
-    }
-}
-
-fun getExtraString(name: String) = properties[name]?.toString()
-
-publishing {
-    // Configure maven central repository
-    repositories {
-        maven {
-            name = "sonatype"
-            setUrl("https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/")
-            credentials {
-                username = getExtraString("sonatypeUsername")
-                password = getExtraString("sonatypePassword")
-            }
-        }
+    js {
+        browser()
+        nodejs()
     }
 
-    // Configure all publications
-    publications.withType<MavenPublication> {
-        // Provide artifacts information requited by Maven Central
-        pom {
-            name.set("Prettify Kotlin Annotation")
-            description.set("Provides a @Pretty annotation for Kotlin")
-            url.set("https://github.com/kyay10/prettify-kotlin")
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs { nodejs() }
 
-            licenses {
-                license {
-                    name.set("Apache-2.0")
-                    url.set("http://www.apache.org/licenses/LICENSE-2.0")
-                }
-            }
-            developers {
-                developer {
-                    id.set("kyay10")
-                    name.set("Youssef Shoaib")
-                    email.set("canonballt@gmail.com")
-                }
-            }
-            scm {
-                url.set("https://github.com/kyay10/prettify-kotlin.git")
-            }
-        }
-    }
-}
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmWasi { nodejs() }
+    // Tier 1
+    macosArm64()
+    iosSimulatorArm64()
+    iosArm64()
 
-// Signing artifacts. Signing.* extra properties values will be used
+    // Tier 2
+    linuxX64()
+    linuxArm64()
+    watchosSimulatorArm64()
+    watchosArm32()
+    watchosArm64()
+    tvosSimulatorArm64()
+    tvosArm64()
 
-signing {
-    sign(publishing.publications)
-}
-
-tasks.withType<AbstractPublishToMaven>().configureEach {
-  val signingTasks = tasks.withType<Sign>()
-  mustRunAfter(signingTasks)
+    // Tier 3
+    androidNativeArm32()
+    androidNativeArm64()
+    androidNativeX86()
+    androidNativeX64()
+    mingwX64()
+    watchosDeviceArm64()
+    iosX64()
+    macosX64()
+    watchosX64()
+    tvosX64()
+    @Suppress("DEPRECATION")
+    linuxArm32Hfp()
 }

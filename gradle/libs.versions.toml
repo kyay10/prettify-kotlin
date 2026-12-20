@@ -6,10 +6,12 @@ junit = "4.13.2"
 arrow = "2.4.0"
 kotlin = "2.5.0"
 changelog = "2.5.0"
+gradle-maven-publish-plugin = "0.37.0"
 
 [libraries]
 arrow-core = { group = "io.arrow-kt", name = "arrow-core", version.ref = "arrow" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+gradle-maven-publish-plugin = { module = "com.vanniktech.maven.publish:com.vanniktech.maven.publish.gradle.plugin", version.ref = "gradle-maven-publish-plugin" }
 
 [plugins]
 changelog = { id = "org.jetbrains.changelog", version.ref = "changelog" }

@@ -6,9 +6,11 @@ plugins {
   id("org.jetbrains.intellij.platform")
   alias(libs.plugins.changelog)
   alias(libs.plugins.arrow.optics)
+  id("root.publication")
 }
 
 dependencies {
+  implementation(libs.arrow.core)
   testImplementation(libs.junit)
 
   // IntelliJ Platform Gradle Plugin Dependencies Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
@@ -19,15 +21,8 @@ dependencies {
   }
 }
 
-kotlin {
-  compilerOptions { freeCompilerArgs.add("-Xcontext-parameters") }
-  dependencies { implementation(libs.arrow.core) }
-}
-
-// Configure IntelliJ Platform Gradle Plugin - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-extension.html
 intellijPlatform {
   pluginConfiguration {
-    // Extract the <!-- Plugin description --> section from README.md and provide for the plugin's manifest
     description = providers.fileContents(layout.projectDirectory.file("README.md")).asText.map {
       val start = "<!-- Plugin description -->"
       val end = "<!-- Plugin description end -->"

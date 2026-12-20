@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("../convention-plugins")
     repositories {
         mavenCentral()
         gradlePluginPortal()
@@ -6,7 +7,20 @@ pluginManagement {
 }
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.5.0"
+    id("com.gradleup.nmcp.settings") version "1.4.4"
+}
+
+nmcpSettings {
+    centralPortal {
+        username = providers.gradleProperty("sonatypeUsername").orNull
+        password = providers.gradleProperty("sonatypePassword").orNull
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
 }
 
 rootProject.name = "prettify-kotlin-annotation"
