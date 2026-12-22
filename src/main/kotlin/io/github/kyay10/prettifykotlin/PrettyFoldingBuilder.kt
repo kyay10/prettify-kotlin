@@ -106,18 +106,18 @@ class PrettyFoldingBuilder : FoldingBuilderEx() {
             ensure(reference is KaCallableSymbol)
             reference.psi?.addListenerIfNecessary()
             impure {
-              val (prefix, suffix) = settings.fqNameToPrettyData[reference.fqName]?.let { it.prefix.bind() } ?: run {
+              val (leftBracket, rightBracket) = settings.fqNameToPrettyData[reference.fqName]?.let { it.prefix.bind() } ?: run {
                 val annotation = reference.annotations[PREFIX].singleOrNull().bind()
                 val prefix = annotation.findConstantArgument(PREFIX_PREFIX) { "" }
                 val suffix = annotation.findConstantArgument(PREFIX_SUFFIX) { "" }
                 PrefixData(prefix, suffix)
               }
 
-              val (leftPar, rightPar) = expression.valueArgumentList.bind().run {
+              val [leftPar, rightPar] = expression.valueArgumentList.bind().run {
                 leftParenthesis.bind() to rightParenthesis.bind()
               }
-              add(prettyFoldingDescriptor(leftPar, prefix, dependencies = setOfNotNull(reference.psi)))
-              add(prettyFoldingDescriptor(rightPar, suffix, dependencies = setOfNotNull(reference.psi)))
+              add(prettyFoldingDescriptor(leftPar, leftBracket, dependencies = setOfNotNull(reference.psi)))
+              add(prettyFoldingDescriptor(rightPar, rightBracket, dependencies = setOfNotNull(reference.psi)))
             }
             impure {
               val call = expression.resolveToCall()?.successfulFunctionCallOrNull().bind()
@@ -153,14 +153,14 @@ class PrettyFoldingBuilder : FoldingBuilderEx() {
             val reference = selector.reference().bind().resolveToSymbol()
             ensure(reference is KaCallableSymbol)
             reference.psi?.addListenerIfNecessary()
-            val (suffix) = settings.fqNameToPrettyData[reference.fqName]?.let { it.postfix.bind() } ?: run {
+            val (dot) = settings.fqNameToPrettyData[reference.fqName]?.let { it.postfix.bind() } ?: run {
               val annotation = reference.annotations[POSTFIX].singleOrNull().bind()
               PostfixData(annotation.findConstantArgument(POSTFIX_SUFFIX) { "" })
             }
             add(
               prettyFoldingDescriptor(
                 expression.operationTokenNode.psi,
-                suffix,
+                dot,
                 dependencies = setOfNotNull(reference.psi)
               )
             )

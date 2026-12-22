@@ -168,7 +168,7 @@ fun <T, A> Lens<T, A>.property(default: A) = Optional.notNull<T>().compose(this)
 context(p: MutableProperty<T>)
 fun <T, A, R> Lens<T, A>.focus(block: context(MutableProperty<A>) () -> R): R = block(property)
 
-infix fun <T, A> MutableProperty<T>.compose(lens: Lens<T, A>) = with(this) { lens.property }
+infix fun <T, A> MutableProperty<T>.compose(lens: Lens<T, A>) = lens.property
 
 infix fun <T, A> KMutableProperty0<T>.compose(lens: Lens<T, A>) = toMutableProperty() compose lens
 

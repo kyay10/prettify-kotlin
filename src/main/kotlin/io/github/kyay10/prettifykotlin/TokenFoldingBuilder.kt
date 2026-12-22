@@ -15,15 +15,15 @@ import java.util.regex.PatternSyntaxException
 class TokenFoldingBuilder : FoldingBuilderEx(), DumbAware {
   override fun buildFoldRegions(root: PsiElement, document: Document, quick: Boolean) = with(document) {
     buildList {
-      val state = root.project.settings
+      val (tokenToReplacement, identifierToReplacement) = root.project.settings
       root.childLeafs().forEach { element ->
-        state.tokenToReplacement[(element.elementType as? KtSingleValueToken)?.code]?.let { replacement ->
+        tokenToReplacement[(element.elementType as? KtSingleValueToken)?.code]?.let { replacement ->
           add(prettyFoldingDescriptor(element, replacement))
           return@forEach
         }
         if (element.elementType == KtTokens.IDENTIFIER) {
           val replacement =
-            state.identifierToReplacement.fold(element.text) { acc, (regex, replacement) ->
+            identifierToReplacement.fold(element.text) { acc, (regex, replacement) ->
               try {
                 acc.replace(regex.toRegex(), replacement)
               } catch (_: PatternSyntaxException) {
